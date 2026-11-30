@@ -4,7 +4,7 @@ $TTL 3600
 $ORIGIN mainguysurfaceworks.com.
 
 @       IN      SOA     ns1.vpsaddict.com.        jon.soh.re. (
-                        2026113001      ; serial number YYYYMMDDNN
+                        2026113002      ; serial number YYYYMMDDNN
                         14400           ; Refresh
                         3600            ; Retry
                         1209600         ; Expire
@@ -17,3 +17,6 @@ $ORIGIN mainguysurfaceworks.com.
 @               IN      A       68.183.148.253
 @               IN      AAAA    2604:a880:800:14::2fda:a000
 www             IN      CNAME   mainguysurfaceworks.com.
+@               IN      MX      10 mx.zoho.com.
+@               IN      MX      20 mx2.zoho.com.
+@               IN      MX      50 mx3.zoho.com.
