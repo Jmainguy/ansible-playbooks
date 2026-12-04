@@ -2,6 +2,7 @@
 
 - name: dns hosts
   hosts: dns
+  tags: [dns]
   gather_facts: true
   roles:
     - dns

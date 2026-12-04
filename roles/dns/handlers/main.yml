@@ -1,12 +1,4 @@
 ---
-- name: Remove stale zone journals
-  ansible.builtin.file:
-    path: "{{ dns_bind_zones_dir }}/{{ item }}.jnl"
-    state: absent
-  loop: "{{ dns_zones }}"
-  when: dns_is_primary
-
-- name: Restart bind
-  ansible.builtin.service:
-    name: bind9
-    state: restarted
+- name: Reload bind
+  ansible.builtin.command: /usr/sbin/rndc reload
+  changed_when: true

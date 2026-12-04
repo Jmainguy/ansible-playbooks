@@ -1,12 +1,30 @@
 ---
-- name: Copy zone files to primary
+- name: Install static zone validator
+  ansible.builtin.copy:
+    src: validate-static-zone
+    dest: /usr/local/sbin/validate-static-zone
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Copy static zones with serial validation
   ansible.builtin.copy:
     src: "zones/{{ item }}"
     dest: "{{ dns_bind_zones_dir }}/{{ item }}"
     owner: bind
     group: bind
     mode: "0644"
+    validate: "/usr/local/sbin/validate-static-zone {{ item }} {{ dns_bind_zones_dir }}/{{ item }} %s"
   loop: "{{ dns_zones }}"
-  notify:
-    - Remove stale zone journals
-    - Restart bind
+  notify: Reload bind
+
+- name: Seed the dynamic challenge zone on first install
+  ansible.builtin.template:
+    src: acme.zone.j2
+    dest: "{{ dns_bind_zones_dir }}/{{ dns_acme_zone }}"
+    owner: bind
+    group: bind
+    mode: "0644"
+    force: false
+    validate: "/usr/bin/named-checkzone {{ dns_acme_zone }} %s"
+  notify: Reload bind

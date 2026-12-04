@@ -2,7 +2,7 @@
 include "{{ dns_tsig_key_path }}";
 {% endif %}
 
-{% for zone in dns_zones %}
+{% for zone in dns_zones + [dns_acme_zone] %}
 zone "{{ zone }}" {
 {% if dns_is_primary %}
     type master;
@@ -19,7 +19,11 @@ zone "{{ zone }}" {
         {{ slave.ipv6 }};
 {% endfor %}
     };
-    allow-update { key "{{ dns_tsig_key_name }}"; };
+{% if zone == dns_acme_zone %}
+    update-policy { grant {{ dns_tsig_key_name }} zonesub TXT; };
+{% else %}
+    allow-update { none; };
+{% endif %}
 {% else %}
     type slave;
     masters {

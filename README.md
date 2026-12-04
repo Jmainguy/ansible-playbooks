@@ -6,9 +6,13 @@ This repository contains Ansible playbooks designed for managing and automating 
 
 ## DNS (BIND)
 
-Authoritative DNS for `ns1` / `ns2` / `ns3.vpsaddict.com` is managed by the `dns` role (BIND9). ns1 is the primary; ns2/ns3 are slaves. Zone files live in `roles/dns/files/zones/`. RFC2136 TSIG keys are generated on the primary and are not stored in git.
+The DNS role configures BIND on ns1, ns2 and ns3.vpsaddict.com. Edit static records in `roles/dns/files/zones/`, increase the SOA serial, then run `ansible-playbook -i hosts playbook.yml --limit dns --tags dns` from an up-to-date checkout. The role checks changed static zones against the deployed serial and rejects an inventory that would silently remove a configured zone. Use `dns_retired_zones` for deliberate zone removals.
 
-Edit a zone file, bump the SOA serial, then run `ansible-playbook -i hosts playbook.yml --limit dns`. cert-manager DNS-01 uses `manifests/cert-manager-clusterissuer-rfc2136.yaml`.
+### Kubernetes certificate challenges
+
+`acme.standouthost.com` is delegated to the three authoritative servers. The cert-manager TSIG key may update TXT records only inside that child. Ansible seeds its master file once and leaves subsequent records and journals to BIND. The parent zone, website addresses and mail records are maintained in Git.
+
+The RFC 2136 ClusterIssuer in `manifests/cert-manager-clusterissuer-rfc2136.yaml` follows CNAMEs. For a new DNS-01 certificate, add a static CNAME at the exact challenge name to a distinct owner in the child, then apply DNS before requesting the certificate. For example, `_acme-challenge.www.standouthost.com.` points to `www.acme.standouthost.com.`. The apex and wildcard for `standouthost.com` use `_acme-challenge.standouthost.com.`. Existing HTTP-01 certificates keep using their own issuer.
 
 ## K3s pod capacity
 

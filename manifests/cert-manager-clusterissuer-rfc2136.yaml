@@ -15,6 +15,7 @@ spec:
       name: letsencrypt-dns-rfc2136-account-key
     solvers:
       - dns01:
+          cnameStrategy: Follow
           rfc2136:
             nameserver: 139.144.22.238:53
             tsigSecretSecretRef:

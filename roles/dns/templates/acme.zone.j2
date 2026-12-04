@@ -1,0 +1,9 @@
+; Seed only. BIND maintains this file and its journal after first load.
+$ORIGIN {{ dns_acme_zone }}.
+$TTL 300
+@ IN SOA {{ dns_primary }}. jon.standouthost.com. (
+    1 3600 600 1209600 60 )
+@ IN NS {{ dns_primary }}.
+{% for slave in dns_slaves %}
+@ IN NS {{ slave.name }}.
+{% endfor %}

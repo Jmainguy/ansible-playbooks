@@ -1,0 +1,24 @@
+#!/usr/bin/python3
+"""Check a candidate BIND master file before Ansible replaces the deployed copy."""
+from pathlib import Path
+import subprocess
+import sys
+
+
+def checked_zone(name, path):
+    records = subprocess.check_output(
+        ["named-checkzone", "-j", "-q", "-D", "-o", "-", name, path], text=True
+    )
+    for line in records.splitlines():
+        fields = line.split()
+        if len(fields) >= 7 and fields[3] == "SOA":
+            return int(fields[6]), records
+    sys.exit(f"{path}: missing SOA")
+
+
+name, deployed, candidate = sys.argv[1:]
+serial, records = checked_zone(name, candidate)
+if Path(deployed).exists():
+    previous, previous_records = checked_zone(name, deployed)
+    if records != previous_records and not 0 < (serial - previous) % (2**32) < 2**31:
+        sys.exit(f"{name}: candidate serial {serial} must be newer than deployed {previous}")

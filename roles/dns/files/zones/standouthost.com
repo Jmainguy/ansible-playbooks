@@ -4,7 +4,7 @@ $TTL 3600
 $ORIGIN standouthost.com.
 
 @       IN      SOA     ns1.vpsaddict.com.        jon.standouthost.com. (
-                        2026113001      ; serial number YYYYMMDDnn
+                        2026120401      ; serial number YYYYMMDDnn
                         14400           ; Refresh
                         3600            ; Retry
                         1209600         ; Expire
@@ -33,3 +33,10 @@ zmail._domainkey IN	TXT "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBg
 
 switchboard      IN      CNAME   homelab.soh.re.
 surfaceworks.preview IN CNAME homelab.soh.re.
+
+; Kubernetes DNS-01 challenges are written only in the delegated child.
+acme            IN      NS      ns1.vpsaddict.com.
+acme            IN      NS      ns2.vpsaddict.com.
+acme            IN      NS      ns3.vpsaddict.com.
+_acme-challenge     300 IN CNAME _acme-challenge.acme.standouthost.com.
+_acme-challenge.www 300 IN CNAME www.acme.standouthost.com.

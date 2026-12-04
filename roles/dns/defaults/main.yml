@@ -28,6 +28,11 @@ dns_zones:
   - flowboard.studio
   - barnwide.com
 
+# BIND owns this zone's records and journal after the initial seed.
+dns_acme_zone: acme.standouthost.com
+# List a zone here only when retiring it from these authorities.
+dns_retired_zones: []
+
 dns_tsig_key_name: cert-manager
 dns_tsig_key_path: /etc/bind/keys/cert-manager.key
 
