@@ -4,7 +4,7 @@ $TTL 3600
 $ORIGIN soh.re.
 
 @       IN      SOA     ns1.vpsaddict.com.        jon.soh.re. (
-                        2026060101      ; serial number YYYYMMDDnn
+                        2026122201      ; serial number YYYYMMDDnn
                         14400           ; Refresh
                         3600            ; Retry
                         1209600         ; Expire
@@ -27,6 +27,7 @@ nextcloud	IN	CNAME   homelab.soh.re.
 etherpad	IN	CNAME   homelab.soh.re.
 statuscode	IN	CNAME   homelab.soh.re.
 hey		IN	CNAME   homelab.soh.re.
+family		IN	CNAME   homelab.soh.re.
 math-quest	IN	CNAME   homelab.soh.re.
 passbolt	IN	CNAME   homelab.soh.re.
 status		IN	CNAME	fragrant-waterfall-5930.fly.dev.
