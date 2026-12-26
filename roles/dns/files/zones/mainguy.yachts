@@ -4,7 +4,7 @@ $TTL 3600
 $ORIGIN mainguy.yachts.
 
 @       IN      SOA     ns1.vpsaddict.com.        jon.soh.re. (
-                        2026122601      ; serial number YYYYMMDDNN
+                        2026122603      ; serial number YYYYMMDDNN
                         14400           ; Refresh
                         3600            ; Retry
                         1209600         ; Expire
@@ -17,3 +17,9 @@ $ORIGIN mainguy.yachts.
 @               IN      A       68.183.148.253
 @               IN      AAAA    2604:a880:800:14::2fda:a000
 www             IN      CNAME   mainguy.yachts.
+@ 300 IN TXT "zoho-verification=zb60895338.zmverify.zoho.com"
+@ 300 IN MX 10 mx.zoho.com.
+@ 300 IN MX 20 mx2.zoho.com.
+@ 300 IN MX 50 mx3.zoho.com.
+@ 300 IN TXT "v=spf1 include:zohomail.com ~all"
+zmail._domainkey 300 IN TXT "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCCdSTcZ3+lKUmAsBO5EZO1rm3Oz/Wxql8NYmHDG5x30B2dw+NnxSvxpiZfoJiHGHT6tpyepH/IGpAPYPUhsFzzJxCotTRP7lzXTdaD8ZJLyVtrMGFOnPDccBdZVktCx3pFg2BZ/mB8QZej24RuNOJ3mE3pAfi0nECL+MCdrAxgwQIDAQAB"
